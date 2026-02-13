@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Chirag ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: #fff;
+}
+
+.scene {
+  text-align: center;
+  animation: fade 2s;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+p {
+  font-size: 20px;
+}
+
+.teddy {
+  font-size: 70px;
+  animation: float 2s infinite;
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: rise 5s linear infinite;
+  opacity: 0.8;
+}
+
+/* SPECIAL GLOW FOR I LOVE YOU */
+.glow-love {
+  font-size: 48px;
+  animation: glowPulse 1.5s infinite alternate;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+#yes {
+  background: white;
+  color: #ff4d6d;
+}
+
+#no {
+  background: #444;
+  color: white;
+  position: absolute;
+}
+
+/* ANIMATIONS */
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes float {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-20px);}
+}
+
+@keyframes rise {
+  from {bottom: -10px;}
+  to {bottom: 110%;}
+}
+
+@keyframes glowPulse {
+  from {
+    text-shadow:
+      0 0 10px #fff,
+      0 0 20px #ff4d6d,
+      0 0 30px #ff4d6d;
+    transform: scale(1);
+  }
+  to {
+    text-shadow:
+      0 0 20px #fff,
+      0 0 40px #ff4d6d,
+      0 0 60px #ff4d6d;
+    transform: scale(1.1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/25/audio_946b0a9c0a.mp3" type="audio/mpeg">
+</audio>
+
+<div id="content" class="scene"></div>
+
+<script>
+const scenes = [
+  "Hey Chirag 🧸💖",
+  "Yes… YOU 😌",
+  "Stop smiling already 😄",
+  "I made this just for you",
+  "Because you’re kind of special…",
+  "Okay fine, VERY special 🥺❤️",
+  "You make me laugh even on boring days 😂",
+  "You somehow steal my attention every time",
+  "Even when you do absolutely nothing 🙄😆",
+  "So I thought…",
+  "Why not do something cute?",
+  "Something funny…",
+  "Something that feels like me 🧸",
+  "And maybe makes you smile right now 😊",
+  "So here comes the big question…"
+];
+
+let index = 0;
+const content = document.getElementById("content");
+
+function showScene() {
+  if (index < scenes.length) {
+    content.innerHTML = `
+      <div class="teddy">🧸</div>
+      <h1>${scenes[index]}</h1>
+    `;
+    index++;
+    setTimeout(showScene, 4000);
+  } else {
+    showQuestion();
+  }
+}
+
+function showQuestion() {
+  content.innerHTML = `
+    <div class="teddy">🧸❤️🧸</div>
+    <h1>Will you be my Valentine?</h1>
+    <button id="yes" onclick="yesClicked()">YES 💖</button>
+    <button id="no" onmouseover="moveNo()">NO 💔</button>
+  `;
+}
+
+function moveNo() {
+  const no = document.getElementById("no");
+  no.style.left = Math.random() * 80 + "%";
+  no.style.top = Math.random() * 80 + "%";
+}
+
+function yesClicked() {
+  document.body.innerHTML = `
+    <div class="scene">
+      <div class="teddy">🧸🧸🧸</div>
+      <h1 class="glow-love">I LOVE YOU ❤️🥹</h1>
+      <p>And I really mean it</p>
+      <p>Happy Valentine’s Day, Mera Badmosh Baccha 🌹</p>
+    </div>
+  `;
+
+  /* EXTRA HEARTS ON LAST PAGE */
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (22 + Math.random() * 28) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 250);
+}
+
+/* NORMAL FLOATING HEARTS (BEFORE YES) */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 600);
+
+showScene();
+</script>
+
+</body>
+</html>
